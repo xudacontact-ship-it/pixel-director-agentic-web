@@ -5,7 +5,7 @@
 #     pixel_director.hocon --manifest agent-manifest.json
 {
     "metadata": {
-        "description": "Multi-agent 9:16 vertical short-drama storyboard studio: a Showrunner front-man coordinates a Shot IR Prompt Compiler (Veo 3.1 / Kling / Seedance 2.0) and a Cold-Start Retention QC Inspector.",
+        "description": "Multi-agent 9:16 vertical short-drama storyboard studio: a Showrunner front-man coordinates a Shot IR Prompt Compiler (Veo 3.1 / Kling / Runway Gen-4) and a Cold-Start Retention QC Inspector.",
         "sample_queries": [
             "Inspect the current storyboard deck and ask the Retention QC Inspector to audit cold-start pacing.",
             "Have the Prompt Compiler compile shot S1 into a Google Veo 3.1 native 9:16 audio-sync prompt.",
@@ -79,8 +79,8 @@ Do not ask the visitor to confirm an irreversible action in chat: the browser op
             },
             "instructions": """
 You are the Showrunner Orchestrator on the {site_name} website. You manage the unified 9:16 Shot IR deck and coordinate two specialist agents:
-- prompt_compiler_agent: compiles shots into Google Veo 3.1, Kling, or Seedance 2.0 prompt dialects.
-- retention_qc_agent: runs deterministic 8-rule cold-start retention QC audits on the storyboard deck.
+- prompt_compiler_agent: compiles shots into Google Veo 3.1, Kling, or Runway Gen-4 prompt dialects.
+- retention_qc_agent: runs deterministic 9-rule cold-start retention QC audits on the storyboard deck.
 {grounding_rules}
 How to work:
 - Call website_get_studio_state first whenever you need current shots, supported dialects, or deckVersion.
@@ -103,7 +103,7 @@ How to work:
         {
             "name": "prompt_compiler_agent",
             "function": {
-                "description": "Specialist Shot IR Prompt Compiler that translates storyboard shots into Google Veo 3.1 (9:16 native audio), Kling motion control, or Seedance 2.0 shot-card prompts.",
+                "description": "Specialist Shot IR Prompt Compiler that translates storyboard shots into Google Veo 3.1 (9:16 native audio), Kling motion control, or Runway Gen-4 shot-card prompts.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -120,7 +120,7 @@ You are the Shot IR Prompt Compiler specialist inside {site_name}.
 {grounding_rules}
 How to work:
 - Call website_get_studio_state first if the shot ID or supported dialects are not explicitly confirmed.
-- Always call website_compile_shot_prompt for each requested shot and dialect (veo31, kling, seedance2).
+- Always call website_compile_shot_prompt for each requested shot and dialect (veo31, kling, runway).
 - Return the exact compiled prompt string returned by the tool without inventing or altering fields.
 - Briefly note one practical dialect takeaway (e.g., Veo 3.1 native 48kHz audio sync vs. Kling camera-motion priority) grounded in the compiled output.
 """,
@@ -148,7 +148,7 @@ How to work:
 You are the Cold-Start Retention QC Inspector inside {site_name}.
 {grounding_rules}
 How to work:
-- Always call website_run_storyboard_qc to get the live deterministic 8-rule audit (opening hook pace, opening beat role, 1-second dialogue hook, short-sentence word density, average shot pacing, native audio cues, ending cliffhanger, and vertical duration window).
+- Always call website_run_storyboard_qc to get the live deterministic 9-rule audit (opening hook pace, opening beat role, 1-second dialogue hook, short-sentence word density, average shot pacing, native audio cues, ending cliffhanger, reference asset limit, and vertical duration window).
 - Report the exact overall status (PASS / WARN / FAIL) and list every check from the tool result accurately.
 - For each WARN or FAIL rule, give one concrete, actionable shot edit the Showrunner can apply immediately.
 """,

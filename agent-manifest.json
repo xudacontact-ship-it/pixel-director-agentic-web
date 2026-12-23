@@ -5,7 +5,7 @@
       "name": "pixel_director",
       "front_man": "pixel_director_assistant",
       "hocon": "./pixel_director.network.json",
-      "description": "Multi-agent 9:16 vertical short-drama storyboard studio: a Showrunner front-man coordinates a Shot IR Prompt Compiler (Veo 3.1 / Kling / Seedance 2.0) and a Cold-Start Retention QC Inspector.",
+      "description": "Multi-agent 9:16 vertical short-drama storyboard studio: a Showrunner front-man coordinates a Shot IR Prompt Compiler (Veo 3.1 / Kling / Runway Gen-4) and a Cold-Start Retention QC Inspector.",
       "tags": [
         "agentified-website",
         "multi-agent",

@@ -93,7 +93,7 @@ class SiteActions {
   static compileShotPromptAction() {
     return {
       name: "compile_shot_prompt",
-      description: "Compile a single shot from the deck into a model-specific prompt dialect (veo31, kling, or seedance2).",
+      description: "Compile a single shot from the deck into a model-specific prompt dialect (veo31, kling, or runway).",
       effect: "read",
       inputSchema: {
         type: "object",

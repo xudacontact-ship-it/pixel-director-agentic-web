@@ -13,12 +13,12 @@ export class App {
     },
     kling: {
       id: "kling",
-      label: "Kling / Runway Motion Control",
+      label: "Kling Motion Control",
       notes: "Camera trajectory emphasis with explicit subject-to-background motion separation.",
     },
-    seedance2: {
-      id: "seedance2",
-      label: "Seedance 2.0 Shot Language",
+    runway: {
+      id: "runway",
+      label: "Runway Gen-4 Shot Language",
       notes: "Cinematic shot-card syntax separating framing, lens movement, lighting, and beat rhythm.",
     },
   };
@@ -261,7 +261,7 @@ export class App {
       }
       const dialect = App.DIALECTS[dialectId];
       if (!dialect) {
-        return { ok: false, reason: `Unsupported dialect "${dialectId}". Use veo31, kling, or seedance2.`, field: "dialect" };
+        return { ok: false, reason: `Unsupported dialect "${dialectId}". Use veo31, kling, or runway.`, field: "dialect" };
       }
 
       const refs = Array.isArray(shot.referenceAssets) ? shot.referenceAssets : [];

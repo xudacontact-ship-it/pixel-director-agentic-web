@@ -71,7 +71,7 @@ test("registers all 7 website actions and runs end-to-end storyboard flow", () =
   registered.get("update_shot").execute({ id: "S2", dialogue: "Wait—why is the timer resetting?" });
 
   // 4. Compile prompts across all 3 dialects
-  for (const dialect of ["veo31", "kling", "seedance2"]) {
+  for (const dialect of ["veo31", "kling", "runway"]) {
     const compiled = registered.get("compile_shot_prompt").execute({ shotId: "S1", dialect });
     assert.equal(compiled.ok, true);
     assert.ok(compiled.prompt.length > 40);

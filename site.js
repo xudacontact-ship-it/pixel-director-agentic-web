@@ -3,7 +3,7 @@ import { App } from "./script.js";
 import { ChatFollow } from "./chat-follow.js";
 
 export class AssistantMount {
-  static GREETING = "I can inspect and edit your 9:16 storyboard deck, compile shots into Google Veo 3.1, Kling, or Seedance 2.0 prompts, run deterministic QC checks, and export a JSON production bundle.";
+  static GREETING = "I can inspect and edit your 9:16 storyboard deck, compile shots into Google Veo 3.1, Kling, or Runway Gen-4 prompts, run deterministic QC checks, and export a JSON production bundle.";
 
   static DIALOGS = {
     export_production_bundle: {
