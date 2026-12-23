@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "pixel_director"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

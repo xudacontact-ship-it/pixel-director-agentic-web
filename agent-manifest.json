@@ -1,0 +1,87 @@
+{
+  "brand": "Pixel Director Studio Assistant",
+  "networks": [
+    {
+      "name": "pixel_director",
+      "front_man": "pixel_director_assistant",
+      "hocon": "./pixel_director.network.json",
+      "description": "Multi-agent 9:16 vertical short-drama storyboard studio: a Showrunner front-man coordinates a Shot IR Prompt Compiler (Veo 3.1 / Kling / Seedance 2.0) and a Cold-Start Retention QC Inspector.",
+      "tags": [
+        "agentified-website",
+        "multi-agent",
+        "storyboard",
+        "video-prompts",
+        "vertical-drama"
+      ],
+      "sample_queries": [
+        "Inspect the current storyboard deck and ask the Retention QC Inspector to audit cold-start pacing.",
+        "Have the Prompt Compiler compile shot S1 into a Google Veo 3.1 native 9:16 audio-sync prompt.",
+        "Tighten shot S1 to 3 seconds, add a 4-second Cliffhanger close-up where the courier opens the wax seal to find her own keycard, then re-run QC.",
+        "Compare shot S1 compiled for Veo 3.1 versus Kling motion control.",
+        "Export the current production bundle as JSON.",
+        "Can you render the final MP4 video or publish it directly to YouTube Shorts?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs page-local storyboard, prompt-compiler, and deterministic QC tools in the visitor's browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pixel_director",
+    "front_man": "pixel_director_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pixel_director",
+        "front_man": "pixel_director_assistant",
+        "aliases": [
+          "pixel_director",
+          "pixel_director_assistant"
+        ],
+        "url": "pixel_director"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "add_shot",
+      "update_shot",
+      "remove_shot",
+      "compile_shot_prompt",
+      "run_storyboard_qc",
+      "export_production_bundle"
+    ]
+  }
+}

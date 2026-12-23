@@ -1,0 +1,6 @@
+_sandbox/
+AGENTS.md
+MEMORY.md
+.DS_Store
+.env
+*.log

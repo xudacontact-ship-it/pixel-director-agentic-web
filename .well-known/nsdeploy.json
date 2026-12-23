@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pixel_director",
+      "front_man": "pixel_director_assistant",
+      "aliases": [
+        "pixel_director",
+        "pixel_director_assistant"
+      ],
+      "url": "pixel_director"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

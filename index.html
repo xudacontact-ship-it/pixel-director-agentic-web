@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Director — Open Agentic Storyboard Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>Pixel Director</h1>
+          <p class="brand-sub">Open Agentic 9:16 Storyboard Studio</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="stat-pills">
+          <span class="stat-pill"><strong id="meta-shots">0</strong> shots</span>
+          <span class="stat-pill"><strong id="meta-duration">0s</strong></span>
+          <span id="qc-top-pill" class="stat-pill stat-neutral">QC: —</span>
+        </div>
+        <button type="button" id="btn-open-manifest" class="btn-ghost">Manifest</button>
+        <button type="button" id="btn-run-qc" class="btn-ghost">Run QC</button>
+        <button type="button" id="btn-open-add" class="btn-primary">+ Shot</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <!-- Timeline Ribbon -->
+    <section class="timeline-bar" aria-label="Storyboard Pacing Timeline">
+      <div class="timeline-header">
+        <span class="section-label">Pacing Timeline</span>
+        <div class="legend">
+          <span class="leg leg-hook">Hook</span>
+          <span class="leg leg-escalation">Escalation</span>
+          <span class="leg leg-turn">Turn</span>
+          <span class="leg leg-cliffhanger">Cliffhanger</span>
+        </div>
+      </div>
+      <div id="timeline-track" class="timeline-track"></div>
+    </section>
+
+    <!-- Core Two-Column Studio -->
+    <div class="studio-grid">
+      <!-- Left: Compact Shot Deck -->
+      <section class="card deck-panel" aria-labelledby="deck-heading">
+        <div class="card-head">
+          <h2 id="deck-heading">Shot Deck</h2>
+          <span id="deck-version" class="mono-muted">v1</span>
+        </div>
+        <div id="shot-list" class="shot-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Right: 9:16 Frame Preview + 3-Tab Inspector -->
+      <section class="card inspector-panel" aria-label="Shot Inspector">
+        <div class="inspector-top">
+          <!-- 9:16 Viewfinder -->
+          <div class="viewfinder" aria-label="9:16 Frame Preview">
+            <img id="vf-img" class="vf-img" src="./assets/shot-s1.jpg" alt="9:16 storyboard reference frame">
+            <div class="vf-scrim" aria-hidden="true"></div>
+            <div class="vf-safe">
+              <div class="vf-top">
+                <span class="vf-rec">● 9:16</span>
+                <div class="vf-top-right">
+                  <button type="button" id="btn-upload-ref" class="vf-upload-btn" title="Load local reference image (stays in browser)">Ref ⇧</button>
+                  <span id="vf-id" class="vf-badge">S1</span>
+                </div>
+              </div>
+              <input type="file" id="vf-file-input" accept="image/*" hidden>
+              <div class="vf-center">
+                <span id="vf-camera" class="vf-meta">ECU · Slow Push-In · 4s</span>
+                <p id="vf-visual" class="vf-visual"></p>
+              </div>
+              <div class="vf-bottom">
+                <p id="vf-dialogue" class="vf-sub"></p>
+                <p id="vf-audio" class="vf-audio"></p>
+                <p id="vf-refs" class="vf-refs"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabbed Controls -->
+          <div class="inspector-tabs-wrap">
+            <div class="tab-bar" role="tablist" aria-label="Inspector views">
+              <button type="button" class="tab-btn is-active" data-tab="prompt" role="tab" aria-selected="true">Prompt</button>
+              <button type="button" class="tab-btn" data-tab="qc" role="tab" aria-selected="false">QC</button>
+              <button type="button" class="tab-btn" data-tab="export" role="tab" aria-selected="false">Export</button>
+            </div>
+
+            <!-- Tab 1: Prompt Compiler -->
+            <div class="tab-pane is-active" data-pane="prompt">
+              <div class="dialect-row">
+                <div class="dialect-pills" role="group" aria-label="Target video dialect">
+                  <button type="button" class="pill-btn is-active" data-dialect="veo31">Veo 3.1</button>
+                  <button type="button" class="pill-btn" data-dialect="kling">Kling</button>
+                  <button type="button" class="pill-btn" data-dialect="seedance2">Seedance 2.0</button>
+                </div>
+                <button type="button" id="btn-copy-prompt" class="btn-ghost btn-sm">Copy</button>
+              </div>
+              <pre id="compiled-output" class="code-box"></pre>
+            </div>
+
+            <!-- Tab 2: Deterministic QC -->
+            <div class="tab-pane" data-pane="qc">
+              <div class="pane-toolbar">
+                <span id="qc-badge" class="badge badge-neutral">Not run</span>
+                <button type="button" id="btn-run-qc-tab" class="btn-ghost btn-sm">Re-run QC</button>
+              </div>
+              <ul id="qc-list" class="qc-list">
+                <li class="qc-empty">Click "Run QC" or ask the Director Agent below to validate pacing &amp; native audio.</li>
+              </ul>
+            </div>
+
+            <!-- Tab 3: JSON Export -->
+            <div class="tab-pane" data-pane="export">
+              <div class="pane-toolbar">
+                <div class="toolbar-group">
+                  <button type="button" id="btn-export" class="btn-primary btn-sm">Export JSON Bundle</button>
+                  <button type="button" id="btn-test-stale" class="btn-ghost btn-sm" title="Simulate concurrent edit with outdated expectedVersion">Test Stale Guard</button>
+                </div>
+                <button type="button" id="btn-copy-bundle" class="btn-ghost btn-sm">Copy JSON</button>
+              </div>
+              <pre id="export-output" class="code-box">Click Export JSON Bundle (or ask the agent) to lock and export the current deck.</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Compact Agentic Director Section -->
+    <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-head">
+        <div>
+          <h2 id="assistant-heading">Director Agent <span class="badge-live">3-Agent BYOK</span></h2>
+          <p id="assistant-status" class="assistant-status" role="status">Connecting the assistant… You can still use the studio directly.</p>
+        </div>
+        <div class="assistant-actions">
+          <button type="button" id="btn-demo-replay" class="btn-primary btn-sm">▶ Demo Replay (No Key)</button>
+          <button type="button" id="btn-reset-demo" class="btn-ghost btn-sm" hidden>Reset Demo</button>
+        </div>
+      </div>
+      <div id="replay-trace" class="replay-trace" hidden aria-live="polite">
+        <div class="replay-head">
+          <span class="section-label">Live 3-Agent Tool Trace (No API Key Replay)</span>
+          <span id="replay-status" class="mono-muted">Ready</span>
+        </div>
+        <ol id="replay-steps" class="replay-steps"></ol>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Shot Modal -->
+  <dialog id="add-shot-dialog" class="studio-dialog" aria-labelledby="add-shot-title">
+    <div class="dialog-head">
+      <h2 id="add-shot-title">Add Shot to Deck</h2>
+      <button type="button" id="btn-close-add" class="btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <form id="add-shot-form" class="shot-form">
+      <label>
+        Beat
+        <select name="beat" required>
+          <option value="Hook">Hook</option>
+          <option value="Escalation">Escalation</option>
+          <option value="Turn">Turn</option>
+          <option value="Cliffhanger" selected>Cliffhanger</option>
+        </select>
+      </label>
+      <label>
+        Duration (2–10s)
+        <input type="number" name="durationSec" min="2" max="10" value="4" required>
+      </label>
+      <label>
+        Shot Type
+        <select name="shotType" required>
+          <option value="ECU">ECU</option>
+          <option value="CU" selected>CU</option>
+          <option value="MS">MS</option>
+          <option value="WS">WS</option>
+        </select>
+      </label>
+      <label>
+        Camera Move
+        <select name="cameraMove" required>
+          <option value="Static">Static</option>
+          <option value="Slow Push-In" selected>Slow Push-In</option>
+          <option value="Handheld Track">Handheld Track</option>
+          <option value="Whip-Pan">Whip-Pan</option>
+        </select>
+      </label>
+      <label class="full-width">
+        Visual Action
+        <textarea name="subjectAction" rows="2" required placeholder="Close-up on a wax seal cracking open to reveal a glowing brass keycard."></textarea>
+      </label>
+      <label class="full-width">
+        Spoken Dialogue (English, optional)
+        <input type="text" name="dialogue" placeholder="That's my own room key.">
+      </label>
+      <label class="full-width">
+        Audio / Foley Cue
+        <input type="text" name="audioCue" required placeholder="Crisp wax snap, sharp intake of breath, low metallic chime.">
+      </label>
+      <div class="form-actions full-width">
+        <span id="form-feedback" class="mono-muted" role="status"></span>
+        <button type="submit" class="btn-primary">Add Shot</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Inspect Agentic Manifest Dialog -->
+  <dialog id="manifest-dialog" class="studio-dialog manifest-dialog" aria-labelledby="manifest-title">
+    <div class="dialog-head">
+      <h2 id="manifest-title">Open Agentic Web Protocol Inspector</h2>
+      <button type="button" id="btn-close-manifest" class="btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <div class="manifest-grid">
+      <div class="manifest-block">
+        <span class="section-label">3-Agent Scoped Topology (Least Privilege)</span>
+        <ul class="topo-list">
+          <li><strong>pixel_director_assistant</strong> <span class="chip">Front-Man · Read/Write</span><br><span class="mono-muted">Owns deck mutations + export gate; delegates compilation &amp; QC.</span></li>
+          <li><strong>prompt_compiler_agent</strong> <span class="chip">Specialist · Read-Only</span><br><span class="mono-muted">Tools: website_get_studio_state, website_compile_shot_prompt</span></li>
+          <li><strong>retention_qc_agent</strong> <span class="chip">Specialist · Read-Only</span><br><span class="mono-muted">Tools: website_get_studio_state, website_run_storyboard_qc</span></li>
+        </ul>
+      </div>
+      <div class="manifest-block">
+        <span class="section-label">Registered Browser Tools (7 Actions)</span>
+        <div class="tool-chips">
+          <span class="chip">get_studio_state (read)</span>
+          <span class="chip">add_shot (write)</span>
+          <span class="chip">update_shot (write)</span>
+          <span class="chip">remove_shot (write)</span>
+          <span class="chip">compile_shot_prompt (read)</span>
+          <span class="chip">run_storyboard_qc (read)</span>
+          <span class="chip chip-warn">export_production_bundle (confirm + version lock)</span>
+        </div>
+      </div>
+      <div class="manifest-block">
+        <div class="pane-toolbar">
+          <span class="section-label">Live agent-manifest.json</span>
+          <div class="toolbar-group">
+            <a href="./agent-manifest.json" target="_blank" rel="noopener" class="mono-link">Open manifest ↗</a>
+            <a href="./pixel_director.network.json" target="_blank" rel="noopener" class="mono-link">Open network ↗</a>
+          </div>
+        </div>
+        <pre id="manifest-json-preview" class="code-box manifest-code">Loading agent-manifest.json…</pre>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer container">
+    <span>Open Agentic Web Static Bundle</span>
+    <span>•</span>
+    <a href="./agent-manifest.json">agent-manifest.json</a>
+    <span>•</span>
+    <a href="./pixel_director.network.json">pixel_director.network.json</a>
+  </footer>
+</body>
+</html>
