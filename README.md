@@ -3,7 +3,7 @@
 A static, zero-backend agentic website built for the **Open Agentic Web Challenge**, designed for 9:16 vertical short-drama creators.
 
 - **Live demo:** https://xudacontact-ship-it.github.io/pixel-director-agentic-web/ (no API key needed: click `▶ Demo Replay (No Key)`)
-- **Demo video:** coming soon
+- **Demo video:** https://youtu.be/7_NWvxfmOW4 (83s walkthrough with English subtitles)
 - **Agent manifest:** [`agent-manifest.json`](https://xudacontact-ship-it.github.io/pixel-director-agentic-web/agent-manifest.json) · [`pixel_director.network.json`](https://xudacontact-ship-it.github.io/pixel-director-agentic-web/pixel_director.network.json)
 
 ## What It Does
